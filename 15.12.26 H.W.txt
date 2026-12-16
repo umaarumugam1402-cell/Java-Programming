@@ -5,50 +5,45 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner sc=new Scanner(System.in);
 
-        int num, rem, sum = 0, temp;
+        int num,rem,sum=0,temp;
 
         System.out.print("Enter a number: ");
-        num = sc.nextInt();
+        num=sc.nextInt();
 
-        temp = num;
+        temp=num;
 
-        while (num > 0) {
-            rem = num % 10;
-            sum = sum + (rem * rem * rem);
-            num = num / 10;
+        while(num > 0){
+            rem=num%10;
+            sum=sum+(rem*rem*rem);
+            num=num/10;
         }
 
-        if (sum == temp)
+        if(sum==temp)
             System.out.println("Armstrong Number");
         else
             System.out.println("Not an Armstrong Number");
     }
 }
 
-2import java.util.*;
+2.import java.util.*;
 
 public class Main {
-
     static int reverse(int num, int rev) {
-        if (num == 0)
+        if(num==0)
             return rev;
 
-        return reverse(num / 10, rev * 10 + num % 10);
+        return reverse(num/10,rev*10+num%10);
     }
 
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        int num, rev;
-
-        System.out.print("Enter a number: ");
-        num = sc.nextInt();
-
-        rev = reverse(num, 0);
-
-        if (num == rev)
+        Scanner sc=new Scanner(System.in);
+        int num,rev;
+        System.out.print("Enter a number:");
+        num=sc.nextInt();
+        rev=reverse(num,0);
+        if(num==rev)
             System.out.println("Palindrome Number");
         else
             System.out.println("Not a Palindrome Number");
@@ -67,29 +62,30 @@ The archaeological department wants to restore the entire staircase and needs to
 
 Write a Java program to determine the total number of lamps using recursion.
 
-PROGRAM:import java.util.Scanner;
+PROGRAM:
+import java.util.Scanner;
 
 class Main
 {
     static int countLamps(int n)
     {
-        if(n == 0)
+        if(n==0)
         {
             return 0;
         }
         else
         {
-            return n + countLamps(n - 1);
+            return n+countLamps(n-1);
         }
     }
 
-    public static void main(String[] args)
+    public static void main(String[]args)
     {
-        Scanner sc = new Scanner(System.in);
+        Scanner sc=new Scanner(System.in);
 
-        int n = sc.nextInt();
+        int n=sc.nextInt();
 
-        int result = countLamps(n);
+        int result=countLamps(n);
 
         System.out.println(result);
     }
@@ -101,23 +97,23 @@ class Main
 {
     static long countArrangements(int n)
     {
-        if(n == 1)
+        if(n==1)
         {
             return 1;
         }
         else
         {
-            return n * countArrangements(n - 1);
+            return n*countArrangements(n - 1);
         }
     }
 
     public static void main(String[] args)
     {
-        Scanner sc = new Scanner(System.in);
+        Scanner sc=new Scanner(System.in);
 
-        int n = sc.nextInt();
+        int n=sc.nextInt();
 
-        long result = countArrangements(n);
+        long result=countArrangements(n);
 
         System.out.println(result);
     }
