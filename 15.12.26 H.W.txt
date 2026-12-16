@@ -1,0 +1,125 @@
+1. Program to find the given number is armstrong number or not:
+2. Program to find the palindrome number using recursion:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int num, rem, sum = 0, temp;
+
+        System.out.print("Enter a number: ");
+        num = sc.nextInt();
+
+        temp = num;
+
+        while (num > 0) {
+            rem = num % 10;
+            sum = sum + (rem * rem * rem);
+            num = num / 10;
+        }
+
+        if (sum == temp)
+            System.out.println("Armstrong Number");
+        else
+            System.out.println("Not an Armstrong Number");
+    }
+}
+
+2import java.util.*;
+
+public class Main {
+
+    static int reverse(int num, int rev) {
+        if (num == 0)
+            return rev;
+
+        return reverse(num / 10, rev * 10 + num % 10);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int num, rev;
+
+        System.out.print("Enter a number: ");
+        num = sc.nextInt();
+
+        rev = reverse(num, 0);
+
+        if (num == rev)
+            System.out.println("Palindrome Number");
+        else
+            System.out.println("Not a Palindrome Number");
+    }
+}
+}
+The Ancient Temple Staircase
+
+Concepts: Basic recursion, base condition and recursive calls.
+
+Problem Statement
+
+During an archaeological expedition, Rithika discovers an ancient temple containing a staircase with a unique arrangement of lamps. The first step contains one lamp, the second step contains two lamps, and every subsequent step contains one additional lamp compared to the previous step.
+
+The archaeological department wants to restore the entire staircase and needs to determine the total number of lamps required. Rithika decides to calculate the requirement by combining the lamps on the current step with the total number of lamps on all previous steps.
+
+Write a Java program to determine the total number of lamps using recursion.
+
+PROGRAM:import java.util.Scanner;
+
+class Main
+{
+    static int countLamps(int n)
+    {
+        if(n == 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return n + countLamps(n - 1);
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int result = countLamps(n);
+
+        System.out.println(result);
+    }
+}
+
+import java.util.Scanner;
+
+class Main
+{
+    static long countArrangements(int n)
+    {
+        if(n == 1)
+        {
+            return 1;
+        }
+        else
+        {
+            return n * countArrangements(n - 1);
+        }
+    }
+
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        long result = countArrangements(n);
+
+        System.out.println(result);
+    }
+}
+
