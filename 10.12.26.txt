@@ -1,0 +1,364 @@
+1.BREAK:
+class Main {
+    public static void main(String[] args) {
+        int i=0;
+        while(i<6)
+            i++;
+        if(i==3)
+            break;
+        System.out.println(i);
+    }
+}
+
+OUTPUT
+ERROR!
+Main.java:7: error: break outside switch or loop
+            break;
+            ^
+1 error
+
+=== Code Exited With Errors ===
+
+
+
+2.CONTINUE:
+
+import java.util.*;
+public class Main {
+    public static void main(String arg[]) {
+        int i = 0;
+        while (i < 6) {
+            i++;
+            if (i == 3 )
+              continue;
+        System.out.println(i);
+    }
+}
+}
+3.LABEL:
+
+import java.util.*;
+public class Main {
+    public static void main(String arg[]) {
+        int i = 0,j=0;
+        l1:while(i<6){
+            i++;
+            while(j<5){
+                j++;
+                if(j==3)
+                    break l1;
+       System.out.println(i+" ");
+    }
+}
+}
+}
+
+4.The Monthly Savings Challenge
+
+Problem Statement:
+
+Two friends, Ashwin and Peter, are planning to purchase a new bicycle. Ashwin decides to follow a savings strategy in which he deposits a certain amount on the first day and increases his daily contribution by a fixed amount on every subsequent day.
+
+Peter wants to know how much money Ashwin will accumulate after following this strategy for a specified number of days. Instead of calculating the amount manually every day, he decides to develop a Java application.
+
+Given the initial savings amount, the daily increment, and the number of days, help Peter calculate the total accumulated savings and the amount deposited on the final day.
+
+Input Format: Three integers representing the initial amount, daily increment, and number of days.
+
+
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int initial = sc.nextInt();
+        int increment = sc.nextInt();
+        int days = sc.nextInt();
+
+        int tot = 0, i = 0;
+        int amt = initial;
+
+        while (i < days) {
+            tot = tot + amt;
+            amt = amt + increment;
+            i++;
+        }
+
+        int last = amt - increment;
+
+        System.out.println("Total Savings: " + tot);
+        System.out.println("Last Day Savings: " + last);
+    }
+}
+
+
+5.The Secret Number Auction
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+During a charity auction, three organizers, Varun, Olivia, and Michael, introduce an unusual competition involving numbered auction tickets. Every ticket contains a positive integer, and the value of a ticket is determined by adding all its individual digits.
+
+The organizers receive two numbers representing the starting and ending ticket numbers. They must examine every ticket within this range and identify the ticket having the highest digit total.
+
+If multiple tickets have the same highest total, the ticket with the smallest identification number must be selected as the winner.
+
+Given the starting and ending ticket numbers, help the organizers identify the winning ticket and its digit total
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int start = sc.nextInt();
+        int end = sc.nextInt();
+        int win = start;
+        int max = -1;
+        for (int i = start; i <= end; i++) {
+            int sum = 0, t = i;
+            while (t > 0) {
+                sum += t % 10;
+                t /= 10;
+            }
+            if (sum > max) {
+                max = sum;
+                win = i;
+            }
+        }
+        System.out.println("Winning Ticket: " + win);
+        System.out.println("Digit Total: " + max);
+    }
+}
+
+
+6.The Mysterious Exhibition Counter
+
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+At a science exhibition, Professor Fernandez demonstrates a machine that performs repeated numerical transformations. Whenever a positive integer is entered, the machine separates its individual digits and adds them together.
+
+If the resulting value contains more than one digit, the machine repeats the same operation using the newly generated value. The transformation continues until only a single-digit value remains.
+
+A student named Shalini wants to recreate this machine using Java. In addition to displaying the final value, she wants the application to calculate how many transformations were required.
+
+Given the initial number, help Shalini implement the numerical transformation machine.
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int count = 0;
+        while (n >= 10) {
+            int sum = 0;
+            while (n > 0) {
+
+                sum = sum + (n % 10);
+                n = n / 10;
+            }
+            n = sum;
+            count++;
+        }
+        System.out.println("Final Value: " + n);
+        System.out.println("Transformations: " + count);
+    }
+}
+
+
+7.he Forgotten Locker Combination
+
+Difficulty: Easy to Intermediate
+
+Problem Statement:
+
+A college library provides numerical lockers to students for storing their personal belongings. A student named Abhishek forgets his locker combination but remembers that it was generated from another number written in his notebook.
+
+The librarian, Mrs. Margaret, explains that the locker combination was created by identifying the largest and smallest digits in the original number and calculating their difference.
+
+Abhishek wants to develop a small Java application that examines the original number, identifies its largest and smallest digits, and calculates the locker combination.
+
+Help Abhishek recover the required combination.
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int max = 0;
+        int min = 9;
+        while (n > 0) {
+            int digit = n % 10;
+            if (digit > max) {
+                max = digit;
+            }
+            if (digit < min) {
+                min = digit;
+            }
+            n = n / 10; 
+            
+        }
+        System.out.println("Largest Digit: " + max);
+        System.out.println("Smallest Digit: " + min);
+        System.out.println("Combination: " + (max - min));
+    }
+}
+
+
+8.The Numerical Identity Card
+
+Difficulty: Intermediate
+
+Problem Statement:
+
+A government organization introduces a special identification card for participants attending a mathematics competition. Each participant receives a positive numerical identification code.
+
+The verification officer, Mr. Dinesh, examines the code by adding all its individual digits. He then divides the original identification number by the calculated digit total. If the division produces no remainder, the identification card is accepted.
+
+His colleague, Victoria, wants to automate the verification process to handle a large number of participants efficiently.
+
+Given an identification number, help Victoria calculate its digit total and determine whether the identification card is accepted.
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) 
+    {
+        Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int temp=num;
+        int sum=0;
+        while(temp>0){
+            sum=sum+(temp%10);
+            temp=temp/10;
+        }
+        System.out.println("Digit Total:"+sum);
+        if(num%sum==0) 
+        {
+            System.out.println("Accepted");
+        } 
+        else{
+            System.out.println("Rejected");
+        }
+    }
+}
+
+9.The Royal Garden Reconstruction
+
+Difficulty: Hard
+
+Problem Statement
+
+Alexander, a landscape architect, is appointed to reconstruct a circular garden surrounding an ancient palace. The garden contains a circular fountain at its center, surrounded by a walking pathway of uniform width. The remaining portion of the garden is reserved for planting grass.
+
+The palace manager, Isabella, decides to purchase decorative tiles for the walking pathway and grass for the remaining garden. The cost of installing tiles and planting grass varies according to the area occupied by each section.
+
+Given the radius of the entire garden, the radius of the fountain, the width of the walking pathway, and the installation cost per square metre for both materials, help Alexander prepare a detailed expenditure report.
+
+R – Garden radius, r – Fountain radius, w – Pathway width
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double R = sc.nextDouble();
+        double r = sc.nextDouble();
+        double w = sc.nextDouble();
+        double tileCost = sc.nextDouble();
+        double grassCost = sc.nextDouble();
+
+        double pathOuterRadius = r + w;
+
+        double pathwayArea = Math.PI * (pathOuterRadius * pathOuterRadius - r * r);
+        double grassArea = Math.PI * (R * R - pathOuterRadius * pathOuterRadius);
+        double totalCost = (pathwayArea * tileCost) + (grassArea * grassCost);
+
+        System.out.printf("Pathway Area: %.2f\n", pathwayArea);
+        System.out.printf("Grass Area: %.2f\n", grassArea);
+        System.out.printf("Total Cost: %.2f\n", totalCost);
+    }
+}
+10.PATTERNS:
+
+public class Main {
+    public static void main(String[] args) {
+        int rows = 6;
+
+        for (int i = 1; i <= rows; i++) {
+            for (int j = 1; j <= i; j++) {
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+    }
+}
+output:
+*
+**
+***
+****
+*****
+******
+11.Halowin triangle:
+
+public class Main {
+    public static void main(String[] args) {
+        int rows = 6;
+
+        for (int i = 1; i <= rows; i++) {
+            for (int j = 1; j <= i; j++) {
+                if (j == 1 || j == i || i == rows) {
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+}
+output:
+*
+**
+* *
+*  *
+*   *
+******
+
+12.LEFT ANGLE:
+
+public class Main {
+    public static void main(String[] args) {
+        int rows = 6;
+        for (int i = 1; i <= rows; i++) {
+            for (int s = 1; s <= rows - i; s++) {
+                System.out.print(" ");
+            }
+            for (int j = 1; j <= i; j++) {
+                if (j == 1 || j == i || i == rows) {
+                    System.out.print("*");
+                } else {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+    }
+}
+output:
+     *
+    **
+   * *
+  *  *
+ *   *
+******
+
+
+

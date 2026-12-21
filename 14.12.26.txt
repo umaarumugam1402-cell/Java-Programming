@@ -1,0 +1,200 @@
+1.Spiral patterns in java
+
+class Main {
+
+    public static void main(String[] args) {
+        int row = 6;
+
+        for(int i = 1; i <= row; i++) {
+            for(int j = 1; j <= row; j++) {
+                int top = i;
+                int left = j;
+                int bot = row - i + 1;
+                int right = row - j + 1;
+
+                int min = Math.min(Math.min(top, bot),
+                                   Math.min(left, right));
+
+                System.out.print(min);
+            }
+            System.out.println();
+        }
+
+    }
+}
+
+2.Pattern java:
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int row = sc.nextInt();
+
+        for(int i = 0; i < row; i++) {
+            for(int j = 0; j < row; j++) {
+
+                int k = Math.min(Math.min(i,j),
+                        Math.min(row-i-1,row-j-1));
+
+                int m = row - 2*k;
+                int start = row*row - m*m + 1;
+
+                if(i == k)
+                    System.out.print((start+j-k) + " ");
+
+                else if(j == row-k-1)
+                    System.out.print((start+m-1+i-k) + " ");
+
+                else if(i == row-k-1)
+                    System.out.print((start+3*(m-1)-j+k) + " ");
+
+                else
+                    System.out.print((start+4*(m-1)-i+k) + " ");
+            }
+            System.out.println();
+        }
+
+        sc.close();
+    }
+}
+op:1  2  3  4
+12 13 14 5
+11 16 15 6
+10 9  8  7
+
+3.Reverse the number:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int num = 234567890;
+        int reversed = 0;
+
+        while (num != 0) {
+            int digit = num % 10;          
+            reversed = reversed * 10 + digit; 
+            num /= 10;                     
+        }
+
+        System.out.println("Reversed Number: " + reversed); 
+    }
+}
+4.CHECKING OF PRIME NO.
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int count = 0;
+
+        for(int i = 1; i <= n; i++) {
+            if(n % i == 0) {
+                count++;
+            }
+        }
+
+        if(count == 2) {
+            System.out.println("Prime Number");
+        }
+        else {
+            System.out.println("Not Prime Number");
+        }
+    }
+}
+ANOTHER METHOD:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int count = 0;
+
+        for(int i=2;i<=Math.sqrt(n);i++) {
+            if(n % i == 0) {
+                count++;
+            }
+        }
+
+        if(count == 0) {
+            System.out.println("i");
+        }
+        else {
+            System.out.println("Not Prime Number");
+        }
+    }
+}
+5.ADAMS NUMBER:
+\import java.util.*;
+class Adam {
+    //sub function create pannirukom
+    public static int reverse(int n) {
+        int rev = 0;
+        while (n != 0) {
+            rev = rev * 10 + (n % 10);
+            n = n / 10;
+        }
+        return rev;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        int sq = num * num;
+        int r = reverse(num);
+        int sqr = r * r;
+        int r1 = reverse(sqr);
+
+        if (r1 == sq) {
+            System.out.println("Adam number");
+        } else {
+            System.out.println("Not Adam number");
+        }
+    }
+}
+6.Print all the numbers within the limit using function with return type with argument:
+
+import java.util.Scanner;
+public class Main {
+    static int getNumber(int n) {
+        return n;
+    }
+        public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter limit: ");
+        int limit = sc.nextInt();
+         for (int i = 1; i <= limit; i++) {
+        System.out.print(getNumber(i) + " ");
+        }
+    }
+}+
+
+7.Prime
+
+import java.util.Scanner;
+public class Main {
+    static int checkPrime(int n) {
+        int count = 0;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                count++;
+            }
+        }
+        if (count == 2) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int limit = sc.nextInt();
+        for (int i = 2; i <= limit; i++) {
+            if (checkPrime(i) == 1) {
+                System.out.print(i + " ");
+            }
+        }
+    }
+}

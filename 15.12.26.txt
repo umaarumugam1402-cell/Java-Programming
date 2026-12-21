@@ -1,0 +1,281 @@
+1.Switch case..prime or not prime:
+import java.util.*;
+public class Prime1 {
+    static void checkPrime() {
+        int n = 12, count = 0;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                count++;
+            }
+        }
+        if (count == 2)
+            System.out.println("Prime");
+        else
+            System.out.println("Not Prime");
+    }
+    public static void main(String[] args) {
+        checkPrime();
+    }
+}
+2.No Argument, No Return
+With Argument, No Return
+ No Argument, With Return
+With Argument, With Return:
+
+import java.util.Scanner;
+public class PrimeSwitch {
+    static void prime1() {
+        int n = 7, count = 0;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) count++;
+        }
+        if (count == 2)
+            System.out.println("Prime");
+        else
+            System.out.println("Not Prime");
+    }
+    static void prime2(int n) {
+        int count = 0;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) count++;
+        }
+        if (count == 2)
+            System.out.println("Prime");
+        else
+            System.out.println("Not Prime");
+    }
+    static String prime3() {
+        int n = 7, count = 0;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) count++;
+        }
+        if (count == 2)
+            return "Prime";
+        else
+            return "Not Prime";
+    }
+    static String prime4(int n) {
+        int count = 0;
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) count++;
+        }
+        if (count == 2)
+            return "Prime";
+        else
+            return "Not Prime";
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("1. No Argument, No Return");
+        System.out.println("2. With Argument, No Return");
+        System.out.println("3. No Argument, With Return");
+        System.out.println("4. With Argument, With Return");
+        System.out.print("Enter your choice (1-4): ");
+        int choice = sc.nextInt();
+        switch (choice) {
+            case 1:
+                prime1();
+                break;
+            case 2:
+                prime2(7);
+                break;
+            case 3:
+                System.out.println(prime3());
+                break;
+            case 4:
+                System.out.println(prime4(7));
+                break;
+            default:
+                System.out.println("Invalid Choice");
+        }
+    }
+}
+2.No Argument, No Return
+With Argument, No Return
+ No Argument, With Return
+With Argument, With Return:
+(another type):
+
+import java.util.*;
+class Sample
+{
+static int reverse(int n)
+{
+int rev=0;
+while(n!=0)
+{
+rev=rev*10+(n%10);
+n=n/10;
+}
+return rev;
+}
+static void check_adam(int n)
+{
+int sq=n*n;
+int r=reverse(n);
+int sqr=r*r;
+int r1=reverse(sqr);
+if(r1==sq)
+System.out.println("Adam number");
+else
+System.out.println("not Adam");
+}
+static void prime()
+{
+Scanner sc=new Scanner(System.in);
+int p=sc.nextInt();
+int c=0;
+for(int i=2;i<=Math.sqrt(p);i++)
+{
+if(p%i==0)
+{
+c++;
+break;
+}
+}
+if(c==0)
+System.out.println("Prime");
+else
+System.out.println("Not Prime");
+}
+static String check_happy()
+{
+Scanner sc=new Scanner(System.in);
+int h=sc.nextInt();
+while(h>9)
+{
+int sum=0;
+while(h>0)
+{
+sum=sum+(h%10)*(h%10);
+h=h/10;
+}
+h=sum;
+}
+if(h==1 || h==7)
+return "Happy number";
+else
+return "Not Happy";
+}
+
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+    int ch=0;
+    do{
+System.out.println("1.Adam's Number");
+System.out.println("2.Reverse Number");
+System.out.println("3.Prime number");
+System.out.println("4.Happy number");
+        System.out.println("5.Exit");
+ch=sc.nextInt();
+switch(ch)
+{
+case 1:
+int num=sc.nextInt();
+check_adam(num);
+break;
+case 2:
+int rnum=sc.nextInt();
+System.out.println(reverse(rnum));
+break;
+case 3:
+prime();
+break;
+case 4:
+System.out.println(check_happy());
+break;
+default:
+System.out.println("Enter correct choice");
+}
+    }while(ch!=5);
+}
+}
+
+2)The Secret Locker Verification
+
+Concepts: Functions, looping and number manipulation.
+
+Problem Statement
+
+During a treasure hunt competition, Vikram discovers a digital locker that accepts only special numerical passwords. According to the instructions displayed on the locker, a password is considered valid when the sum of its individual digits is equal to the product of its individual digits.
+
+Vikram has collected several possible passwords but does not want to verify each password manually. He decides to develop a reusable verification module that determines whether a given password satisfies the locker’s security condition.
+
+Write a Java program to help Vikram identify valid passwords.
+
+import java.util.Scanner;
+class Main {
+    int digitSum(int n) {
+        int sum = 0;
+        while (n > 0) {
+            sum = sum + (n % 10);
+            n = n / 10;
+        }
+        return sum;
+    }
+    int digitProduct(int n) {
+        int product = 1;
+        while (n > 0) {
+            product = product * (n % 10);
+            n = n / 10;
+        }
+        return product;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        Main obj = new Main();
+        if (obj.digitSum(n) == obj.digitProduct(n)) {
+            System.out.println("Accepted");
+        } else {
+            System.out.println("Rejected");
+        }
+    }
+}
+
+3.
+import java.util.*;
+class Fact
+    {
+        public static int fact(int n)
+        {
+           if(n==0)
+               return 1;
+            return n*fact(n-1);
+        }
+        public static void main(String arg[])
+        {
+            Scanner sc=new Scanner(System.in);
+
+            
+    }
+8
+
+4.REVERSE A NUMBER USING REGERSSION:
+
+With Argument, With Return Value:
+
+
+import java.util.*;
+
+class Main {
+    static int reverse(int n, int rev) {
+        if (n == 0) {
+            return rev;
+        }
+        return reverse(n / 10, rev * 10 + n % 10);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println(reverse(n, 0));
+    }
+}
+
+
