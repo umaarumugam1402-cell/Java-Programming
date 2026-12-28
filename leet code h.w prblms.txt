@@ -1,0 +1,83 @@
+ leetcode 55 jump game
+class Solution {
+    public boolean canJump(int[] nums) {
+        int stepsLeft=nums[0];
+        for(int i=1;i<nums.length;i++){
+            stepsLeft--;
+            if(stepsLeft<0)
+            return false;
+            if(i==nums.length-1)
+            return true;
+            if(stepsLeft<nums[i]){
+                stepsLeft=nums[i];
+            }
+
+        }
+        return true;
+    }
+}  
+
+leetcode 35
+class Solution {
+    public int searchInsert(int[] nums, int target) {
+        int left=0;
+        int right=nums.length-1;
+        int mid;
+        while(left<=right){
+            mid=left+(right-left)/2;
+            if(nums[mid]==target)
+            return mid;
+            else if(target<nums[mid])
+            right=mid-1;
+            else 
+            left=mid+1; 
+        }
+
+        return left;
+    }
+}
+
+ leetcode 48 rotate image
+class Solution {
+    public void rotate(int[][] matrix) {
+        int n=matrix.length;
+        for(int i=0;i<n;i++){
+            for(int j=i;j<n;j++){
+                int temp=matrix[i][j];
+                matrix[i][j]=matrix[j][i];
+                matrix[j][i]=temp;
+            }
+        }
+
+        for(int i=0;i<n;i++){
+             int left=0;
+             int right=n-1;
+        while(left<right){
+             int temp=matrix[i][left];
+             matrix[i][left]=matrix[i][right];
+             matrix[i][right]=temp;
+             left++;
+             right--;
+        }
+
+        }
+    }
+} 
+leetcode 26 Remove Duplicates from Sorted Array
+
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int current=1;
+        for(int i=1;i<nums.length;i++){
+            if(nums[i]!=nums[i-1]){
+                nums[current]=nums[i];
+                current++;
+            }
+        }
+         return current;  
+    }
+}  
+
+
+
+
