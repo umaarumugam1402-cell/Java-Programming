@@ -1,0 +1,238 @@
+1.import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        try{
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        System.out.println(a/b);
+        }
+        catch(ArithmeticException e){
+            System.out.println(e);
+        }
+        catch(InputMismatchException e){
+            System.out.println(e);
+        }
+        
+    }
+}
+
+2.import java.util.*;
+class Main {
+    public static void main(String[] args)throws Add_Excep {
+        
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        int c=a+b;
+            if(c>500)
+                throw new Add_Excep();
+            else 
+                System.out.println(c);
+        
+    }
+}
+class Add_Excep extends Exception{
+    public Add_Excep(){
+        System.out.println("Boundary exceed Exception occured");
+    }
+}
+
+3.
+import java.util.*;
+class Main {
+    public static void main(String[] args)throws Add_Excep {
+        
+        Scanner sc=new Scanner(System.in);
+        int m1=sc.nextInt();
+        int m2=sc.nextInt();
+        int m3=sc.nextInt();
+        int total=m1+m2+m3;
+            if(m1>100||m2>100||m3>100)
+                throw new Add_Excep();
+            else 
+                System.out.println(total);
+        
+    }
+}
+class Add_Excep extends Exception{
+    public Add_Excep(){
+        System.out.println("Mark is Invalid");
+    }
+}
+
+
+4.Concepts: Custom checked exceptions, throw, throws, encapsulation and exception propagation.
+
+Problem Statement
+An international airline managed by Mr. Christopher introduces a computerized reservation system for passengers travelling between different countries.
+
+Every flight has a limited number of available seats. Passengers can reserve multiple seats in a single transaction, provided their booking request satisfies the airline's reservation policies.
+
+A passenger must be at least 18 years old to independently make a reservation. A maximum of six seats can be reserved in a single booking. Additionally, the requested number of seats must not exceed the available seats.
+
+Each seat costs ₹2500.
+
+The reservation officer, Nandhini, wants the system to identify the exact reason whenever a reservation cannot be completed.
+
+When multiple booking conditions are violated, the system must report the first violation in the following order:
+
+Invalid passenger age.
+
+Invalid booking quantity.
+
+Insufficient available seats.
+
+A rejected reservation must not reduce the available seats or contribute to the airline's revenue.
+
+Class and Method Requirements
+
+import java.util.*;
+
+class InvalidAgeException extends Exception {
+    public InvalidAgeException() {
+        super("Invalid Age");
+    }
+}
+
+class InvalidSeatQuantityException extends Exception {
+    public InvalidSeatQuantityException() {
+        super("Invalid Seat Quantity");
+    }
+}
+
+class InsufficientSeatsException extends Exception {
+    public InsufficientSeatsException() {
+        super("Insufficient Seats");
+    }
+}
+
+class FlightReservation {
+    private int availableSeats;
+    private long totalRevenue;
+    private int successfulBookings;
+    private int failedBookings;
+
+    public FlightReservation(int seats) {
+        availableSeats = seats;
+    }
+
+    public void reserveSeats(String name, int age, int seats)
+            throws InvalidAgeException, InvalidSeatQuantityException,
+                   InsufficientSeatsException {
+        try {
+            if (age < 18)
+                throw new InvalidAgeException();
+            if (seats < 1 || seats > 6)
+                throw new InvalidSeatQuantityException();
+            if (seats > availableSeats)
+                throw new InsufficientSeatsException();
+        } catch (InvalidAgeException | InvalidSeatQuantityException
+                 | InsufficientSeatsException e) {
+            failedBookings++;
+            throw e;
+        }
+
+        availableSeats -= seats;
+        totalRevenue += seats * 2500L;
+        successfulBookings++;
+    }
+
+    public int getAvailableSeats() {
+        return availableSeats;
+    }
+
+    public long getTotalRevenue() {
+        return totalRevenue;
+    }
+
+    public void displaySummary() {
+        System.out.println(getAvailableSeats());
+        System.out.println(getTotalRevenue());
+        System.out.println(successfulBookings + " " + failedBookings);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int s = sc.nextInt();
+        int n = sc.nextInt();
+        FlightReservation flight = new FlightReservation(s);
+
+        for (int i = 0; i < n; i++) {
+            String name = sc.next();
+            int age = sc.nextInt();
+            int seats = sc.nextInt();
+            try {
+                flight.reserveSeats(name, age, seats);
+                System.out.println(name + " Booking Confirmed");
+            } catch (InvalidAgeException | InvalidSeatQuantityException
+                     | InsufficientSeatsException e) {
+                System.out.println(name + " " + e.getMessage());
+            }
+        }
+        flight.displaySummary();
+    }
+}
+
+5.
+
+
+import java.util.*;
+
+class MachineException extends Exception {}
+class TemperatureException extends MachineException {}
+class PressureException extends MachineException {}
+class VoltageException extends MachineException {}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int success = 0, failed = 0, products = 0;
+
+        for(int i = 0; i < n; i++) {
+
+            int t = sc.nextInt();
+            int p = sc.nextInt();
+            int v = sc.nextInt();
+
+            try {
+                if(t > 100)
+                    throw new TemperatureException();
+
+                if(p > 200)
+                    throw new PressureException();
+
+                if(v < 180 || v > 250)
+                    throw new VoltageException();
+
+                System.out.println("Cycle Closed");
+                System.out.println("Production Successful");
+
+                success++;
+                products += 50;
+            }
+            catch(TemperatureException e) {
+                System.out.println("Cycle Closed");
+                System.out.println("Temperature Alert");
+                failed++;
+            }
+            catch(PressureException e) {
+                System.out.println("Cycle Closed");
+                System.out.println("Pressure Alert");
+                failed++;
+            }
+            catch(VoltageException e) {
+                System.out.println("Cycle Closed");
+                System.out.println("Voltage Alert");
+                failed++;
+            }
+        }
+
+        System.out.println(success + " " + failed + " " + products);
+    }
+}
